@@ -1,16 +1,14 @@
 const machine = {
-  initial: "q0",
+  initialState: "q0",
   validStates: ["q2"],
-  q0: { 1: "q1" },
-  q1: { 1: "q2" },
-  q2: { 1: "q1" },
+  transitions: { q0: { 1: "q1" }, q1: { 1: "q2" }, q2: { 1: "q1" } },
 };
 
 const isEven = (input) => {
-  let state = machine.initial;
+  let state = machine.initialState;
 
   [...input].forEach((char) => {
-    state = machine[state][char];
+    state = machine.transitions[state][char];
   });
 
   return machine.validStates.includes(state);
